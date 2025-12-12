@@ -2,8 +2,11 @@ FROM node:20
 
 WORKDIR /dashboard-app
 
-COPY . .
-
+COPY package*.json ./
 RUN npm install
 
-CMD ["npm", "run", "dev"]
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host"]
