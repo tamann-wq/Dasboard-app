@@ -1,1 +1,124 @@
 @import "tailwindcss";
+@import "@fontsource-variable/lexend";
+
+/* Design tokens: change the look of the whole app from here. */
+@theme {
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f4f6fa;
+  --color-line: #dce3ed;
+  --color-ink: #14233f;
+  --color-muted: #55627a;
+
+  --color-navy: #10264a;
+  --color-navy-soft: #1c3763;
+  --color-brand: #1757ac;
+  --color-brand-dark: #0f4a96;
+  --color-brand-soft: #e6eefa;
+  --color-marker: #ffd84d;
+}
+
+/* Project chart, darkest = furthest along. Used from JS, so always emitted. */
+@theme static {
+  --color-chart-1: #0f4a96;
+  --color-chart-2: #338ced;
+  --color-chart-3: #84b9f3;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* react-calendar ships its own stylesheet; the extra class outranks it. */
+.school-calendar.react-calendar {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+.school-calendar .react-calendar__navigation {
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.school-calendar .react-calendar__navigation button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  background: transparent;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.school-calendar .react-calendar__navigation button:enabled:hover,
+.school-calendar .react-calendar__navigation button:enabled:focus {
+  background: var(--color-brand-soft);
+}
+
+.school-calendar .react-calendar__month-view__weekdays {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.school-calendar .react-calendar__month-view__weekdays abbr {
+  text-decoration: none;
+}
+
+.school-calendar .react-calendar__tile {
+  min-height: 3.25rem;
+  border-radius: 0.5rem;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.school-calendar .react-calendar__tile.react-calendar__month-view__days__day--neighboringMonth {
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+
+.school-calendar .react-calendar__tile:enabled:hover,
+.school-calendar .react-calendar__tile:enabled:focus {
+  background: var(--color-brand-soft);
+}
+
+.school-calendar .react-calendar__tile--now {
+  background: var(--color-marker);
+  font-weight: 600;
+}
+
+.school-calendar .react-calendar__tile--active,
+.school-calendar .react-calendar__tile--hasActive,
+.school-calendar .react-calendar__tile--active:enabled:hover,
+.school-calendar .react-calendar__tile--active:enabled:focus {
+  background: var(--color-brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .school-calendar .react-calendar__month-view .react-calendar__tile {
+    min-height: 4.25rem;
+  }
+}
