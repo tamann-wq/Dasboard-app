@@ -1,13 +1,5 @@
-import React from 'react'
 import HeaderSection from './HeaderSection'
 
-
-const HomeSection = () => {
-  return (
-    <>
-        <HeaderSection/>
-    </>
-  )
-}
+const HomeSection = () => <HeaderSection/>
 
 export default HomeSection
