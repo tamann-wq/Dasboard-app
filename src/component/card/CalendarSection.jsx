@@ -1,72 +1,44 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Calendar from "react-calendar";
-import { motion } from "framer-motion";
+import Card from "../ui/Card";
+import DeadlineList from "../ui/DeadlineList";
+import PageHeader from "../ui/PageHeader";
 
 const CalendarSection = () => {
   const [value, setValue] = useState(new Date());
-
-  const featureCards = [
-    {
-      head: "Today's Schedule",
-      para: "See all your classes, tasks, and school events scheduled for today.",
-    },
-    {
-      head: "Important Dates",
-      para: "Stay updated with exams, homework deadlines, and school activities.",
-    },
-    {
-      head: "Monthly Overview",
-      para: "View your entire academic month with a clean smart calendar.",
-    },
-  ];
+  const isToday = value.toDateString() === new Date().toDateString();
 
   return (
     <>
-      <div className="py-10 px-6">
+      <PageHeader title="Smart Academic Calendar">
+        Stay organized with classes, events, exams, and more.
+      </PageHeader>
 
-        {/* Header Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-10 text-center"
-        >
-          <h1 className="text-4xl font-bold text-blue-900 mb-3">
-            Smart Academic Calendar
-          </h1>
-          <p className="text-slate-700 text-lg">
-            Stay organized with classes, events, exams, and more.
+      <div className="grid items-start gap-5 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <Calendar className="school-calendar" onChange={setValue} value={value} />
+          <p className="mt-5 border-t border-line pt-4 text-sm text-muted">
+            View your entire academic month with a clean smart calendar.
           </p>
-        </motion.div>
+        </Card>
 
-        {/* Feature Cards */}
-        <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6 mb-10">
-          {featureCards.map((card, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="bg-blue-100 border border-blue-200 rounded-2xl shadow-md 
-                         hover:shadow-xl hover:bg-blue-200 transition-all duration-300 
-                         p-6 cursor-pointer"
-            >
-              <h2 className="text-xl font-bold text-blue-900 mb-2">{card.head}</h2>
-              <p className="text-slate-700">{card.para}</p>
-            </motion.div>
-          ))}
+        <div className="grid gap-5">
+          <section className="rounded-xl bg-navy p-5 text-white sm:p-6" aria-live="polite">
+            <h2 className="text-sm font-medium text-blue-100">
+              {isToday ? "Today's schedule" : "Selected day"}
+            </h2>
+            <p className="mt-2 text-2xl font-semibold">
+              {value.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-blue-100">
+              See all your classes, tasks, and school events scheduled for {isToday ? "today" : "this day"}.
+            </p>
+          </section>
+
+          <Card title="Important dates">
+            <DeadlineList />
+          </Card>
         </div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
-          className="flex justify-center"
-        >
-          <div className="bg-white p-4 rounded-2xl shadow-lg border border-slate-200">
-            <Calendar onChange={setValue} value={value} />
-          </div>
-        </motion.div>
-
       </div>
     </>
   );
