@@ -7,6 +7,8 @@ RUN npm install
 
 COPY . .
 
-EXPOSE 5173
+ENV VITE_PORT=8000
+
+EXPOSE 8000
 
 CMD ["npm", "run", "dev", "--", "--host"]

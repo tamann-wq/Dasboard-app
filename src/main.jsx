@@ -6,7 +6,7 @@ import App from './App.jsx'
 import "react-calendar/dist/Calendar.css";
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
+  <BrowserRouter basename="/Dasboard-app/">
     <App/>
   </BrowserRouter>
 )
